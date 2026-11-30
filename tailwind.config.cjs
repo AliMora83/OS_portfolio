@@ -4,10 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        indigo: { DEFAULT: '#1d2b6b', deep: '#0f1638' },
-        chalk: '#f4f6fb',
+        // Brand: deep purple with an ochre accent (rebrand, Nov 2026)
+        brand: { DEFAULT: '#5b21b6', bright: '#7c3aed', deep: '#4c1d95', tint: '#ede9fe' },
+        ink: '#2e1065',
+        paper: '#ffffff',
+        canvas: '#f7f5fb',
+        muted: '#6b6480',
         ochre: '#e3a22b',
-        slate: '#59627a',
       },
       fontFamily: {
         sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],

@@ -31,25 +31,25 @@ export function Glyph({ d, size = 28, stroke = 1.8 }: { d: string; size?: number
   )
 }
 
-// Ochre folder: deliberately not the blue desktop-OS folder.
+// Purple folder: brand colour, deliberately not the blue desktop-OS folder.
 export function FolderIcon({ size = 64, glyph }: { size?: number; glyph?: string }) {
   return (
     <svg viewBox="0 0 64 52" width={size} height={(size * 52) / 64} aria-hidden>
       <defs>
         <linearGradient id="fold-back" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c9851a" />
-          <stop offset="1" stopColor="#b07214" />
+          <stop offset="0" stopColor="#5b21b6" />
+          <stop offset="1" stopColor="#4c1d95" />
         </linearGradient>
         <linearGradient id="fold-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6c45e" />
-          <stop offset="1" stopColor="#e3a22b" />
+          <stop offset="0" stopColor="#a78bfa" />
+          <stop offset="1" stopColor="#7c3aed" />
         </linearGradient>
       </defs>
       <path d="M4 6a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#fold-back)" />
       <path d="M2 16a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="url(#fold-front)" />
       <path d="M2 17h60" stroke="#fff" strokeOpacity=".35" />
       {glyph && (
-        <g transform="translate(20 19) scale(0.75)" fill="none" stroke="#8a5a10" strokeOpacity=".7" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="translate(20 19) scale(0.75)" fill="none" stroke="#ffffff" strokeOpacity=".85" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d={glyph} />
         </g>
       )}
@@ -60,26 +60,28 @@ export function FolderIcon({ size = 64, glyph }: { size?: number; glyph?: string
 // A document with a coloured band and a short label — used for Résumé.pdf and project files.
 export function FileIcon({
   size = 56,
-  band = '#1d2b6b',
+  band = '#5b21b6',
   label,
   sub,
+  labelColor,
 }: {
   size?: number
   band?: string
   label: string
   sub?: string
+  labelColor?: string
 }) {
   return (
     <svg viewBox="0 0 48 60" width={(size * 48) / 60} height={size} aria-hidden>
       <path d="M4 3a3 3 0 0 1 3-3h24l13 13v44a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" />
-      <path d="M31 0v10a3 3 0 0 0 3 3h10z" fill="#dfe3ee" />
-      <path d="M4 3a3 3 0 0 1 3-3h24l13 13v44a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="none" stroke="#0f1638" strokeOpacity=".12" />
+      <path d="M31 0v10a3 3 0 0 0 3 3h10z" fill="#e6e1f2" />
+      <path d="M4 3a3 3 0 0 1 3-3h24l13 13v44a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="none" stroke="#2e1065" strokeOpacity=".14" />
       <rect x="4" y="30" width="40" height="17" fill={band} />
-      <text x="24" y="42.5" textAnchor="middle" fontFamily="Bricolage Grotesque, system-ui, sans-serif" fontWeight="800" fontSize="11" fill="#fff">
+      <text x="24" y="42.5" textAnchor="middle" fontFamily="Bricolage Grotesque, system-ui, sans-serif" fontWeight="800" fontSize="11" fill={labelColor ?? (band === '#e3a22b' ? '#2e1065' : '#fff')}>
         {label}
       </text>
       {sub && (
-        <text x="24" y="24" textAnchor="middle" fontFamily="Bricolage Grotesque, system-ui, sans-serif" fontWeight="700" fontSize="9" fill="#59627a">
+        <text x="24" y="24" textAnchor="middle" fontFamily="Bricolage Grotesque, system-ui, sans-serif" fontWeight="700" fontSize="9" fill="#6b6480">
           {sub}
         </text>
       )}
@@ -103,7 +105,7 @@ export function LinkedInMark({ size = 24 }: { size?: number }) {
   )
 }
 
-const bands = ['#1d2b6b', '#e3a22b', '#2f8f83', '#d9644a', '#4c6ce6']
+const bands = ['#5b21b6', '#e3a22b', '#2e1065', '#8b5cf6', '#4c1d95']
 export const bandFor = (i: number) => bands[i % bands.length]
 export const monogram = (title: string) =>
   title

@@ -8,7 +8,7 @@ export default function About() {
         <Avatar size={88} />
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">{profile.name}</h1>
-          <p className="mt-1 text-slate">{profile.location}</p>
+          <p className="mt-1 text-muted">{profile.location}</p>
         </div>
       </div>
 
@@ -19,16 +19,16 @@ export default function About() {
       </div>
 
       <h2 className="mt-10 text-lg font-bold">Where I work</h2>
-      <ul className="mt-3 divide-y divide-indigo/10 border-y border-indigo/10">
+      <ul className="mt-3 divide-y divide-brand/10 border-y border-brand/10">
         {profile.roles.map((r) => (
           <li key={r.title} className="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
             <div>
               <p className="font-semibold">{r.title}</p>
-              <p className="text-slate">
+              <p className="text-muted">
                 {r.org}. {r.detail}
               </p>
             </div>
-            <p className="text-sm text-slate sm:pt-0.5">Since {r.since}</p>
+            <p className="text-sm text-muted sm:pt-0.5">Since {r.since}</p>
           </li>
         ))}
       </ul>
@@ -48,7 +48,7 @@ export default function About() {
               href={l.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-block rounded-md border border-indigo/20 px-3 py-1.5 hover:border-indigo hover:bg-indigo hover:text-chalk"
+              className="inline-block rounded-md border border-brand/20 px-3 py-1.5 hover:border-brand hover:bg-brand hover:text-paper"
             >
               {l.label}: {l.handle}
             </a>

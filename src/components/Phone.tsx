@@ -7,10 +7,10 @@ import { timeFmt, useDocTitle, useNow } from '../hooks'
 import { AppIcon, AppTile, CvTile, GitHubTile, LinkedInTile, NowBuildingWidget, ProfileWidget, Wallpaper } from './Chrome'
 import { Glyph, paths } from './icons'
 
-function StatusBar({ dark }: { dark?: boolean }) {
+function StatusBar() {
   const now = useNow()
   return (
-    <div className={`flex h-11 shrink-0 items-center justify-between px-6 text-[15px] font-semibold ${dark ? 'text-indigo-deep' : 'text-chalk'}`}>
+    <div className={`flex h-11 shrink-0 items-center justify-between px-6 text-[15px] font-semibold text-ink`}>
       <time className="tabular-nums">{timeFmt.format(now)}</time>
       <span className="text-xs font-medium opacity-80">SAST</span>
     </div>
@@ -21,7 +21,7 @@ function HomeApp({ label, children, to, href }: { label: string; children: React
   const inner = (
     <>
       {children}
-      <span className="mt-1.5 text-[12px] font-medium text-chalk [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">{label}</span>
+      <span className="mt-1.5 text-[12px] font-medium text-ink">{label}</span>
     </>
   )
   const cls = 'flex flex-col items-center'
@@ -78,14 +78,14 @@ function Home() {
             )}
             <li>
               <HomeApp label="Plain view" to="/plain">
-                <AppTile glyph={paths.page} tile="linear-gradient(160deg,#59627a,#2e3550)" color="#fff" size={60} />
+                <AppTile glyph={paths.page} tile="linear-gradient(160deg,#8a80a3,#4f4668)" color="#fff" size={60} />
               </HomeApp>
             </li>
           </ul>
         </nav>
         <div className="flex-1" />
         <nav aria-label="Dock" className="sticky bottom-0 px-3 pb-3 pt-6">
-          <ul className="flex justify-around rounded-[30px] border border-white/20 bg-white/[0.14] px-4 py-3 backdrop-blur-2xl">
+          <ul className="flex justify-around rounded-[30px] border border-brand/10 bg-paper/75 px-4 py-3 shadow-[0_10px_30px_-14px_rgba(46,16,101,.35)] backdrop-blur-xl">
             <li>
               <Link to="/projects" aria-label="Projects">
                 <AppIcon app={findApp('projects')!} size={58} />
@@ -115,10 +115,10 @@ export default function Phone({ section, itemId }: { section?: string; itemId?: 
   if (!open) return <Home />
 
   return (
-    <main className="flex h-full flex-col bg-chalk text-indigo-deep">
-      <StatusBar dark />
-      <header className="relative flex h-11 shrink-0 items-center border-b border-indigo/10 px-3">
-        <Link to="/" className="flex items-center gap-0.5 text-[17px] font-medium text-indigo">
+    <main className="flex h-full flex-col bg-paper text-ink">
+      <StatusBar />
+      <header className="relative flex h-11 shrink-0 items-center border-b border-brand/10 px-3">
+        <Link to="/" className="flex items-center gap-0.5 text-[17px] font-medium text-brand">
           <Glyph d={paths.chevronLeft} size={20} stroke={2.6} /> Home
         </Link>
         <h1 className="pointer-events-none absolute inset-x-0 text-center text-[17px] font-semibold">{open.title}</h1>

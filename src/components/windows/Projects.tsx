@@ -46,15 +46,15 @@ function ProjectBrowser() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-3 border-b border-indigo/10 px-4 py-2 text-sm text-slate">
-        <span className="font-medium text-indigo-deep">~/Projects</span>
+      <div className="flex items-center gap-3 border-b border-brand/10 px-4 py-2 text-sm text-muted">
+        <span className="font-medium text-ink">~/Projects</span>
         <span>{projects.length} items</span>
         {wide && (
           <>
             <span className="ml-auto hidden lg:inline">Space to preview · double-click to open</span>
             <button
               onClick={() => setQl(true)}
-              className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1 text-indigo-deep hover:bg-indigo/10 lg:ml-0"
+              className="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1 text-ink hover:bg-brand/10 lg:ml-0"
               aria-label={`Quick Look ${current.title}`}
             >
               <Glyph d={paths.eye} size={18} />
@@ -72,7 +72,7 @@ function ProjectBrowser() {
           className={
             wide
               ? 'grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(118px,1fr))] content-start gap-2 overflow-y-auto p-4'
-              : 'flex-1 divide-y divide-indigo/10 overflow-y-auto'
+              : 'flex-1 divide-y divide-brand/10 overflow-y-auto'
           }
         >
           {projects.map((p, i) => (
@@ -87,24 +87,24 @@ function ProjectBrowser() {
                 className={
                   wide
                     ? 'group flex w-full flex-col items-center gap-1.5 rounded-lg p-2 text-center outline-none'
-                    : 'flex w-full items-center gap-4 px-4 py-3 text-left active:bg-indigo/5'
+                    : 'flex w-full items-center gap-4 px-4 py-3 text-left active:bg-brand/5'
                 }
               >
-                <span className={wide ? `rounded-md p-1.5 ${i === sel ? 'bg-indigo/10' : ''}` : ''}>
+                <span className={wide ? `rounded-md p-1.5 ${i === sel ? 'bg-brand/10' : ''}` : ''}>
                   <FileIcon size={wide ? 64 : 48} band={bandFor(i)} label={monogram(p.title)} />
                 </span>
                 {wide ? (
                   <span
                     className={`rounded px-1.5 text-[13px] font-medium leading-tight ${
-                      i === sel ? 'bg-indigo text-chalk' : 'text-indigo-deep'
-                    } group-focus-visible:ring-2 group-focus-visible:ring-ochre`}
+                      i === sel ? 'bg-brand text-paper' : 'text-ink'
+                    } group-focus-visible:ring-2 group-focus-visible:ring-brand-bright`}
                   >
                     {p.title}
                   </span>
                 ) : (
                   <span className="min-w-0">
                     <span className="block font-semibold">{p.title}</span>
-                    <span className="block truncate text-sm text-slate">
+                    <span className="block truncate text-sm text-muted">
                       {p.kind}
                       {p.role ? ` · ${p.role}` : ''}
                     </span>
@@ -119,7 +119,7 @@ function ProjectBrowser() {
           <aside
             aria-label="Preview"
             aria-live="polite"
-            className="hidden w-[300px] shrink-0 overflow-y-auto border-l border-indigo/10 bg-white/60 p-5 min-[1100px]:block"
+            className="hidden w-[300px] shrink-0 overflow-y-auto border-l border-brand/10 bg-canvas/70 p-5 min-[1100px]:block"
           >
             <ProjectSummary p={current} i={sel} onOpen={() => open(sel)} />
           </aside>
@@ -146,14 +146,14 @@ function ProjectBrowser() {
 
 function ProjectDetail({ p }: { p: Project }) {
   return (
-    <article className="mx-auto max-w-[68ch] px-6 py-6 md:px-10 md:py-8">
-      <Link to="/projects" className="inline-flex items-center gap-1 text-sm font-medium text-slate hover:text-indigo">
+    <article className={`mx-auto px-6 py-6 md:px-10 md:py-8 ${p.embed ? 'max-w-[1000px]' : 'max-w-[68ch]'}`}>
+      <Link to="/projects" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-brand">
         <Glyph d={paths.chevronLeft} size={14} stroke={2.4} /> Projects
       </Link>
       <div className="mt-5 flex items-center gap-4">
         <FileIcon size={72} band={bandFor(indexOf(p))} label={monogram(p.title)} />
         <div>
-          <p className="text-slate">{p.kind}</p>
+          <p className="text-muted">{p.kind}</p>
           <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">{p.title}</h1>
         </div>
       </div>
@@ -178,6 +178,23 @@ function ProjectDetail({ p }: { p: Project }) {
       <div className="mt-8">
         <ProofLinks p={p} big />
       </div>
+      {p.embed && (
+        <figure className="mt-10">
+          <iframe
+            src={p.embed}
+            title={`${p.title} website`}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="h-[70vh] min-h-[520px] w-full rounded-lg border border-brand/15 bg-paper"
+          />
+          <figcaption className="mt-2 text-sm text-muted">
+            Live from{' '}
+            <a href={p.embed} target="_blank" rel="noreferrer" className="font-medium text-brand hover:underline">
+              {p.urlLabel ?? p.embed}
+            </a>
+          </figcaption>
+        </figure>
+      )}
     </article>
   )
 }

@@ -20,7 +20,7 @@ export default function Avatar({ size = 64 }: { size?: number }) {
   return (
     <div
       aria-hidden
-      className="grid shrink-0 place-items-center rounded-full bg-indigo font-extrabold text-ochre"
+      className="grid shrink-0 place-items-center rounded-full bg-brand font-extrabold text-ochre"
       style={{ width: size, height: size, fontSize: size * 0.36 }}
     >
       {profile.initials}

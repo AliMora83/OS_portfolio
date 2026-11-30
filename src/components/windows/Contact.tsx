@@ -14,7 +14,7 @@ export default function Contact() {
   return (
     <div className="mx-auto max-w-[62ch] px-6 py-8 md:px-10 md:py-10">
       <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">Get in touch</h1>
-      <p className="mt-3 text-[17px] text-slate">
+      <p className="mt-3 text-[17px] text-muted">
         Tell me what you’re working on. I reply from {profile.location.split(',')[0]} (SAST, UTC+2).
       </p>
 
@@ -27,7 +27,7 @@ export default function Contact() {
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="New website for my practice"
-              className="mt-1 w-full rounded-md border border-indigo/25 bg-white px-3 py-2.5 outline-none focus:border-indigo"
+              className="mt-1 w-full rounded-md border border-brand/25 bg-white px-3 py-2.5 outline-none focus:border-brand"
             />
           </label>
           <label className="block">
@@ -37,14 +37,14 @@ export default function Contact() {
               rows={6}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="mt-1 w-full resize-y rounded-md border border-indigo/25 bg-white px-3 py-2.5 outline-none focus:border-indigo"
+              className="mt-1 w-full resize-y rounded-md border border-brand/25 bg-white px-3 py-2.5 outline-none focus:border-brand"
             />
           </label>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <button className="rounded-md bg-ochre px-4 py-2.5 font-semibold text-indigo-deep hover:brightness-105">
+            <button className="rounded-md bg-ochre px-4 py-2.5 font-semibold text-ink hover:brightness-105">
               Open in email
             </button>
-            <a href={`mailto:${profile.email}`} className="text-slate underline underline-offset-4 hover:text-indigo">
+            <a href={`mailto:${profile.email}`} className="text-muted underline underline-offset-4 hover:text-brand">
               {profile.email}
             </a>
           </div>
@@ -54,7 +54,7 @@ export default function Contact() {
       <ul className="mt-8 space-y-2">
         {profile.links.map((l) => (
           <li key={l.url}>
-            <a href={l.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-indigo">
+            <a href={l.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-brand">
               {l.label}: {l.handle}
             </a>
           </li>

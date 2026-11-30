@@ -11,9 +11,9 @@ const H2 = ({ children }: { children: string }) => (
 export default function PlainView() {
   useDocTitle('Plain view')
   return (
-    <main className="min-h-full bg-chalk text-indigo-deep">
+    <main className="min-h-full bg-paper text-ink">
       <div className="mx-auto max-w-[72ch] px-6 py-10 md:py-14">
-        <Link to="/" className="text-sm text-slate underline underline-offset-4 hover:text-indigo print:hidden">
+        <Link to="/" className="text-sm text-muted underline underline-offset-4 hover:text-brand print:hidden">
           ‹ Back to desktop view
         </Link>
 
@@ -21,11 +21,11 @@ export default function PlainView() {
           <Avatar size={80} />
           <div>
             <h1 className="text-4xl font-extrabold tracking-tight">{profile.name}</h1>
-            <p className="text-slate">{profile.location}</p>
+            <p className="text-muted">{profile.location}</p>
           </div>
         </header>
         <p className="mt-5 text-xl font-medium leading-snug">{profile.tagline}</p>
-        {profile.availability && <p className="mt-2 font-semibold text-[#1d7a4a]">{profile.availability} · SAST, UTC+2</p>}
+        {profile.availability && <p className="mt-2 font-semibold text-brand">{profile.availability} · SAST, UTC+2</p>}
 
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
           <li>
@@ -48,7 +48,7 @@ export default function PlainView() {
           {projects.map((p) => (
             <li key={p.id}>
               <h3 className="text-lg font-bold">
-                {p.title} <span className="font-normal text-slate">· {p.kind}</span>
+                {p.title} <span className="font-normal text-muted">· {p.kind}</span>
               </h3>
               {p.role && <p className="mt-1"><strong>Role:</strong> {p.role}</p>}
               <p className="mt-1"><strong>Stack:</strong> {p.stack.join(', ')}</p>
@@ -66,8 +66,8 @@ export default function PlainView() {
         <ul className="mt-4 space-y-4">
           {profile.roles.map((r) => (
             <li key={r.title}>
-              <p className="font-semibold">{r.title} <span className="font-normal text-slate">· since {r.since}</span></p>
-              <p className="text-slate">{r.org}. {r.detail}</p>
+              <p className="font-semibold">{r.title} <span className="font-normal text-muted">· since {r.since}</span></p>
+              <p className="text-muted">{r.org}. {r.detail}</p>
             </li>
           ))}
         </ul>

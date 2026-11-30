@@ -52,6 +52,7 @@ export type Project = {
   // Recruiter-first fields shown in the preview pane and Quick Look
   role?: string // e.g. 'Solo: design, build, ship'
   outcome?: string // one line of impact: users, speed, revenue, adoption. Hidden when empty.
+  embed?: string // page shown in an iframe on the project's detail view
 }
 
 // Descriptions are first drafts — tighten them in your own words.
@@ -105,6 +106,9 @@ export const projects: Project[] = [
     kind: 'macOS app',
     summary:
       'A clipboard manager for macOS in the spirit of FlyCut: keeps a searchable history of everything you copy so you can paste it again later. I use it every day.',
+    url: 'https://clipvault.namka.cloud',
+    urlLabel: 'clipvault.namka.cloud',
+    embed: 'https://clipvault.namka.cloud',
     repo: 'https://github.com/AliMora83/ClipVault',
     stack: ['macOS', 'Desktop app'],
   },

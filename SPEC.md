@@ -1,7 +1,7 @@
 # OS Portfolio — macOS desktop redesign
 
 **Owner:** Ali Mora · **Live:** alimora.namka.cloud · **Repo:** AliMora83/OS_portfolio
-**Status:** v1 built locally (branch `macos-v1`), not yet deployed · **Last updated:** 24 Nov 2026
+**Status:** v1 live (24 Nov 2026) · v1.5 rebrand built on branch `rebrand-purple`, not yet deployed · **Last updated:** 24 Nov 2026
 
 ## 1. Goal
 
@@ -20,7 +20,7 @@ Secondary: clients (Services and Contact stay, but they're not the hero).
 
 1. **Content in the first 3 seconds.** The site never lands on an empty desktop. A Finder window opens on `~/Projects` by default, with the first project already previewed.
 2. **Everything is one click from anywhere:** projects, the CV and contact.
-3. **Mac-flavoured, Ali-branded.** Copy the *patterns* (menu bar, Dock, Finder, Quick Look, widgets), not Apple's assets. No Apple logo, wallpapers, SF Pro or Apple icons. Own wallpaper, ochre folder icons and the brand palette (indigo `#1d2b6b`, ink `#0f1638`, chalk `#f4f6fb`, ochre `#e3a22b`) with Bricolage Grotesque.
+3. **Mac-flavoured, Ali-branded.** Copy the *patterns* (menu bar, Dock, Finder, Quick Look, widgets), not Apple's assets. No Apple logo, wallpapers, SF Pro or Apple icons. Own wallpaper, purple folder icons and the brand palette (see §12) with Bricolage Grotesque.
 4. **Real HTML, not canvas.** Screen readers, crawlers, Ctrl-F and keyboard navigation all work.
 5. **Escape hatch.** A "Plain view" link shows everything on one scrolling page.
 6. **Fast.** No heavy images on load; the wallpaper is CSS/SVG. Target Lighthouse ≥ 90 on performance and accessibility.
@@ -90,9 +90,9 @@ Each project in `src/data/profile.ts` has `role`, `stack`, `outcome`, `url` and 
 - [x] Plain view
 - [x] Phone home-screen layout on mobile
 - [x] Profile photo shrunk from 249 KB to 63 KB
-- [ ] **Ali:** add `public/resume.pdf` (a public version: no home address, phone numbers or referees). Until then every Résumé link 404s.
-- [ ] **Ali:** write the `outcome` line for each project; check the `role` lines (drafted as "Solo: design, build, ship" for own products); add `repo` links where public
-- [ ] **Ali:** review, merge `macos-v1` and deploy
+- [x] Public `public/resume.pdf` (no phone, home address or referees; Gauteng)
+- [ ] **Ali:** write the `outcome` line for each project; add `repo` links where public
+- [x] Merged to `master` and deployed (VPS: `cd /root/alimora-portfolio && git pull origin master && docker compose up -d --build alimora-portfolio`)
 - [ ] 30-second test with 3 people (see §10)
 
 ### v2 (next)
@@ -106,6 +106,32 @@ Each project in `src/data/profile.ts` has `role`, `stack`, `outcome`, `url` and 
 
 ### Out of scope
 - Real filesystem, apps that don't map to content, boot/login screen animations (they cost the recruiter time).
+
+## 12. v1.5: purple rebrand and GitHub-inspired look (Nov 2026)
+
+Inspired by github.com's 2026 homepage: a light graph-paper canvas, one airy app window, and action pills. Patterns only; no GitHub assets, mascot or layout copied.
+
+**Brand (full rebrand: site, AM badge, favicon, CV):**
+
+| Role | Colour |
+|---|---|
+| Ink (text) | `#2e1065` |
+| Primary (stripe, selection, buttons, links) | `#5b21b6` |
+| Interactive / hover | `#7c3aed` |
+| Tint (chips, selected rows) | `#ede9fe` |
+| Canvas | `#f7f5fb`, 24px grid lines at 7% purple |
+| Muted text | `#6b6480` |
+| Accent | ochre `#e3a22b`: fills only (Résumé button and icon, availability dot, Services tile, 8% of trail pixels), never text on white |
+
+**Scope:**
+- [x] Light graph-paper wallpaper (CSS) with a pixel trail on one canvas: 12px squares light up around the pointer and fade in 650ms; tap burst on touch; off for reduced motion; sleeps when idle
+- [x] Finder restyle: white window, hairline borders, purple stripe on the left edge, sidebar with outline icons + labels
+- [x] Action pills under the window: See projects, **Open résumé** (primary), Email me, GitHub, Plain view
+- [x] Menu bar, widgets, desktop icons, Dock and phone home screen restyled for the light canvas; folders now purple
+- [x] AM badge, favicon, theme-color and CV headings in the new palette
+- Parked: dark preview pane for project screenshots; gradient strip on the menu bar
+
+**Check:** the trail must stay smooth on Ali's 2017 MacBook Pro.
 
 ## 10. Success check
 

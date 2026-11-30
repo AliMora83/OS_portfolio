@@ -16,7 +16,7 @@ export default function Desktop({ section, itemId }: { section?: string; itemId?
   useDocTitle(title)
 
   return (
-    <main className="relative h-full overflow-hidden text-chalk">
+    <main className="relative h-full overflow-hidden text-ink">
       <Wallpaper />
       <MenuBar />
       <Widgets />
