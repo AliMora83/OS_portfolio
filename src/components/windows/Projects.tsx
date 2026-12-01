@@ -1,24 +1,34 @@
 import { KeyboardEvent, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Project, projects } from '../../data/profile'
+import { Project, clients, projects } from '../../data/profile'
 import { useIsWide } from '../../hooks'
 import { FileIcon, Glyph, bandFor, monogram, paths } from '../icons'
 import { Chips, Field, ProjectSummary, ProofLinks, QuickLook, indexOf } from './ProjectCard'
 
 export default function Projects() {
-  const { itemId } = useParams()
-  const detail = projects.find((p) => p.id === itemId)
-  return detail ? <ProjectDetail p={detail} /> : <ProjectBrowser />
+  return <Collection items={projects} base="projects" label="Projects" />
 }
 
-function ProjectBrowser() {
+export function Clients() {
+  return <Collection items={clients} base="clients" label="Clients" />
+}
+
+type CollectionProps = { items: Project[]; base: string; label: string }
+
+function Collection(props: CollectionProps) {
+  const { itemId } = useParams()
+  const detail = props.items.find((p) => p.id === itemId)
+  return detail ? <ProjectDetail p={detail} base={props.base} label={props.label} /> : <ProjectBrowser key={props.base} {...props} />
+}
+
+function ProjectBrowser({ items: projects, base, label }: CollectionProps) {
   const wide = useIsWide()
   const navigate = useNavigate()
   const [sel, setSel] = useState(0)
   const [ql, setQl] = useState(false)
   const grid = useRef<HTMLUListElement>(null)
   const tiles = useRef<(HTMLButtonElement | null)[]>([])
-  const open = (i: number) => navigate(`/projects/${projects[i].id}`)
+  const open = (i: number) => navigate(`/${base}/${projects[i].id}`)
 
   const move = (i: number) => {
     const n = (i + projects.length) % projects.length
@@ -47,7 +57,7 @@ function ProjectBrowser() {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 border-b border-brand/10 px-4 py-2 text-sm text-muted">
-        <span className="font-medium text-ink">~/Projects</span>
+        <span className="font-medium text-ink">~/{label}</span>
         <span>{projects.length} items</span>
         {wide && (
           <>
@@ -68,7 +78,7 @@ function ProjectBrowser() {
         <ul
           ref={grid}
           onKeyDown={onKey}
-          aria-label="Projects"
+          aria-label={label}
           className={
             wide
               ? 'grid flex-1 auto-rows-min grid-cols-[repeat(auto-fill,minmax(118px,1fr))] content-start gap-2 overflow-y-auto p-4'
@@ -144,11 +154,11 @@ function ProjectBrowser() {
   )
 }
 
-function ProjectDetail({ p }: { p: Project }) {
+function ProjectDetail({ p, base, label }: { p: Project; base: string; label: string }) {
   return (
     <article className={`mx-auto px-6 py-6 md:px-10 md:py-8 ${p.embed ? 'max-w-[1000px]' : 'max-w-[68ch]'}`}>
-      <Link to="/projects" className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-brand">
-        <Glyph d={paths.chevronLeft} size={14} stroke={2.4} /> Projects
+      <Link to={`/${base}`} className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-brand">
+        <Glyph d={paths.chevronLeft} size={14} stroke={2.4} /> {label}
       </Link>
       <div className="mt-5 flex items-center gap-4">
         <FileIcon size={72} band={bandFor(indexOf(p))} label={monogram(p.title)} />
@@ -164,9 +174,11 @@ function ProjectDetail({ p }: { p: Project }) {
             <p className="text-lg font-medium">{p.role}</p>
           </Field>
         )}
-        <Field label="Stack">
-          <Chips items={p.stack} />
-        </Field>
+        {p.stack.length > 0 && (
+          <Field label="Stack">
+            <Chips items={p.stack} />
+          </Field>
+        )}
         {p.outcome && (
           <Field label="Outcome">
             <p className="text-lg font-medium">{p.outcome}</p>
@@ -174,7 +186,7 @@ function ProjectDetail({ p }: { p: Project }) {
         )}
       </div>
 
-      <p className="mt-8 text-lg leading-relaxed">{p.summary}</p>
+      {p.summary && <p className="mt-8 text-lg leading-relaxed">{p.summary}</p>}
       <div className="mt-8">
         <ProofLinks p={p} big />
       </div>

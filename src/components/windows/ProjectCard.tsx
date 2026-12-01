@@ -2,10 +2,13 @@
 import { ReactNode, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
-import { Project, projects } from '../../data/profile'
+import { Project, clients, projects } from '../../data/profile'
 import { FileIcon, Glyph, GitHubMark, bandFor, monogram, paths } from '../icons'
 
-export const indexOf = (p: Project) => projects.findIndex((x) => x.id === p.id)
+export const indexOf = (p: Project) => {
+  const list = projects.includes(p) ? projects : clients
+  return Math.max(0, list.indexOf(p))
+}
 
 export function Chips({ items }: { items: string[] }) {
   return (
@@ -72,15 +75,17 @@ export function ProjectSummary({ p, i, onOpen }: { p: Project; i: number; onOpen
           <p className="font-medium">{p.role}</p>
         </Field>
       )}
-      <Field label="Stack">
-        <Chips items={p.stack} />
-      </Field>
+      {p.stack.length > 0 && (
+        <Field label="Stack">
+          <Chips items={p.stack} />
+        </Field>
+      )}
       {p.outcome && (
         <Field label="Outcome">
           <p className="font-medium">{p.outcome}</p>
         </Field>
       )}
-      <p className="text-[15px] leading-relaxed text-ink/80">{p.summary}</p>
+      {p.summary && <p className="text-[15px] leading-relaxed text-ink/80">{p.summary}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <ProofLinks p={p} />
         {onOpen && (

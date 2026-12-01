@@ -114,6 +114,29 @@ export const projects: Project[] = [
   },
 ]
 
+// Client websites. Add role, stack and a one-line summary per client when ready.
+const client = (id: string, title: string, url: string): Project => ({
+  id,
+  title,
+  kind: 'Client website',
+  summary: '',
+  url,
+  urlLabel: url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+  stack: [],
+})
+
+export const clients: Project[] = [
+  client('micassa-suites', 'Micassa Suites', 'https://micassasuites.com'),
+  client('grid-africa', 'Grid Africa Gas', 'https://gridafricagas.com'),
+  client('azibuye', 'Azibuye eSkills', 'https://www.azibuyeeskills.co.za'),
+  client('the-address', 'The Address', 'https://theaddress-vv.com'),
+  client('bmil', 'BMIL', 'https://bmil.org'),
+  client('digital-sol', 'Digital Information Solutions', 'https://digitalsol.co.za'),
+  client('huchi-capital', 'Huchi Capital', 'https://huchicapital.africa'),
+]
+
+export const collections: Record<string, Project[]> = { projects, clients }
+
 export const services = {
   intro:
     'Every engagement starts the same way: I learn how your business works and what you want from it, plan the solution and the process, then present it before anything is built. Ongoing retainers suit most clients best.',

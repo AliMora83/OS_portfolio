@@ -2,7 +2,7 @@
 import { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { apps, findApp } from './apps'
-import { github, linkedin, profile, projects } from '../data/profile'
+import { github, linkedin, profile, collections } from '../data/profile'
 import { timeFmt, useDocTitle, useNow } from '../hooks'
 import { AppIcon, AppTile, CvTile, GitHubTile, LinkedInTile, NowBuildingWidget, ProfileWidget, Wallpaper } from './Chrome'
 import { Glyph, paths } from './icons'
@@ -110,7 +110,7 @@ function Home() {
 
 export default function Phone({ section, itemId }: { section?: string; itemId?: string }) {
   const open = findApp(section)
-  const item = open?.id === 'projects' ? projects.find((p) => p.id === itemId) : undefined
+  const item = open ? collections[open.id]?.find((p) => p.id === itemId) : undefined
   useDocTitle(item?.title ?? open?.title)
   if (!open) return <Home />
 
